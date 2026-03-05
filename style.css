@@ -1,0 +1,128 @@
+/* Configuración General */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+}
+
+/* Sección de Encabezado (Hero) */
+.hero-section {
+    background: linear-gradient(135deg, #232f3e 0%, #445566 100%); /* Colores tipo AWS */
+    height: 40vh; /* Ocupa el 30% de la pantalla */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.profile-pic {
+    /* 1. Dimensiones fijas e iguales para crear un cuadrado */
+    width: 150px;
+    height: 150px;
+
+    /* 2. El truco mágico: evita el "estiramiento" y centra la imagen */
+    object-fit: cover;
+    object-position: center; /* Asegura que se enfoque el centro de tu cara */
+
+    /* 3. Lo hace un círculo */
+    border-radius: 50%;
+
+    /* 4. Estética opcional (el toque de AWS) */
+    border: 4px solid #ff9900;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Contenedor del contenido inferior */
+.main-container {
+    max-width: 900px;
+    margin: -30px auto 20px auto; /* Sube un poco para encimarse al fondo */
+    padding: 20px;
+}
+
+.section-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* --- ANIMACIONES FADE --- */
+.fade-in {
+    opacity: 0;
+    animation: fadeInAnimation ease 1.5s forwards;
+}
+
+.delay {
+    animation-delay: 0.8s;
+}
+
+@keyframes fadeInAnimation {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Contenedor de las 3 tarjetas */
+.cards-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap; /* Para que en celular se pongan una debajo de otra */
+}
+
+/* 1. ESTILO DE LA TARJETA INDIVIDUAL (El contenedor principal) */
+.card {
+    flex: 1;
+    min-width: 250px;
+    text-decoration: none;
+    border-radius: 15px;
+    
+    /* CRÍTICO: Asegura que NADA se salga de los bordes redondeados, */
+    /* incluyendo la imagen que está adentro. */
+    overflow: hidden; 
+
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: white;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+}
+
+/* 2. CONTENEDOR DE LA IMAGEN (Donde vive la imagen y la etiqueta) */
+.card-image-container {
+    position: relative;
+    height: 350px; /* Definimos una altura fija para la imagen */
+}
+
+/* 3. LA IMAGEN MISMA (Dentro del contenedor) */
+.card-image-container img {
+    width: 100%;  /* Se ajusta al ancho total de la tarjeta */
+    height: 100%; /* Intenta ajustarse a la altura de 200px */
+    
+    /* CRÍTICO: La solución a tu pregunta. */
+    /* Mantiene la proporción de la imagen y corta (clipea) */
+    /* lo que sobra, sin estirarla. */
+    object-fit: cover; 
+
+    /* Opcional: Centra el recorte para que no corte caras */
+    object-position: center; 
+}
+
+/* Estilo de la Etiqueta (Badge) - Sin cambios */
+.badge {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    background-color: #ff9900;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+}

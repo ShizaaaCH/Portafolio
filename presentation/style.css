@@ -1,0 +1,100 @@
+/* Fondo de pantalla completa para esta sección */
+.bg-presentacion {
+    background: url('resources/background.jpg') no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Contenedor que centra todo */
+.full-screen-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* El Recuadro Flotante Blanco */
+.floating-card {
+    background: rgba(255, 255, 255, 0.95); /* Blanco con ligera transparencia */
+    max-width: 800px;
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    padding: 40px;
+}
+
+/* Flexbox para las dos columnas */
+.card-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap-reverse; /* En móvil, la imagen queda arriba */
+}
+
+.text-side {
+    flex: 2; /* Toma más espacio para el texto */
+    min-width: 280px;
+}
+
+.image-side {
+    flex: 1; /* Espacio para la imagen */
+    display: flex;
+    justify-content: center;
+    min-width: 200px;
+}
+
+/* La imagen circular perfecta */
+.profile-circle {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #ff9900;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+/* Estilo del Botón de Regreso */
+.btn-back {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 10px 20px;
+    background-color: #232f3e;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.3s ease;
+    font-weight: bold;
+}
+
+.btn-back:hover {
+    background-color: #ff9900;
+}
+
+.intro-text {
+    line-height: 1.6;
+    color: #555;
+    font-size: 1.1rem;
+}
+
+/* --- ANIMACIONES FADE (Reutilizable en todo el sitio) --- */
+.fade-in {
+    opacity: 0; /* Empieza invisible */
+    animation: fadeInAnimation ease 1.5s forwards; /* 'forwards' lo mantiene visible al final */
+}
+
+/* Definición de la animación */
+@keyframes fadeInAnimation {
+    0% { 
+        opacity: 0; 
+        transform: translateY(20px); /* Empieza un poco más abajo */
+    }
+    100% { 
+        opacity: 1; 
+        transform: translateY(0); /* Termina en su posición original */
+    }
+}
